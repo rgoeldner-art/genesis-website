@@ -1,0 +1,20 @@
+[Unit]
+Description=Genesis Website – Stand von GitHub ausspielen
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=deploy
+Group=deploy
+ExecStart=/usr/local/bin/genesis-deploy
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/genesis-website /var/www/genesis
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

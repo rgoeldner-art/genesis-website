@@ -1,0 +1,10 @@
+[Unit]
+Description=Genesis Website – alle 2 Minuten auf neuen Stand prüfen
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=2min
+RandomizedDelaySec=15s
+
+[Install]
+WantedBy=timers.target

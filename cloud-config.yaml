@@ -1,0 +1,7 @@
+#cloud-config
+package_update: true
+package_upgrade: true
+packages:
+  - git
+runcmd:
+  - [bash, -c, "git clone --depth 1 https://github.com/rgoeldner-art/genesis-website.git /opt/genesis-website && bash /opt/genesis-website/server/setup.sh > /var/log/genesis-setup.log 2>&1"]

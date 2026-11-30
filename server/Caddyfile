@@ -1,0 +1,59 @@
+{
+	email info@genesis-environmental.de
+}
+
+(sicherheit) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+		-Server
+	}
+}
+
+(website) {
+	import sicherheit
+	encode zstd gzip
+	root * /var/www/genesis
+
+	handle /api/anfrage* {
+		reverse_proxy 127.0.0.1:8090
+	}
+
+	handle {
+		@lang path /assets/img/* /assets/fonts/*
+		@kurz not path /assets/img/* /assets/fonts/*
+		header @lang Cache-Control "public, max-age=604800"
+		header @kurz Cache-Control "no-cache"
+		file_server
+	}
+
+	handle_errors {
+		@nichtgefunden expression {err.status_code} == 404
+		handle @nichtgefunden {
+			rewrite * /404.html
+			file_server
+		}
+	}
+}
+
+genesis-environmental.de {
+	import website
+}
+
+www.genesis-environmental.de {
+	redir https://genesis-environmental.de{uri} permanent
+}
+
+# Testadresse vor dem Umstellen der Domain, nicht für Suchmaschinen
+__TESTHOST__ {
+	import website
+	header X-Robots-Tag "noindex, nofollow"
+}
+
+# Erreichbarkeit per IP prüfen
+http://__IP4__ {
+	respond "genesis web ok" 200
+}

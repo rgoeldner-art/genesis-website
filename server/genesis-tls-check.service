@@ -1,0 +1,7 @@
+[Unit]
+Description=Genesis Website – Zertifikat anfordern, sobald die Domain hierher zeigt
+After=network-online.target caddy.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/genesis-tls-check
